@@ -68,15 +68,16 @@ pub fn run(sample_rate: f32, sender: Sender<DeviceEvent>) {
                 .unwrap();
         } else {
             let duration = Duration::from_secs_f32(data.len() as f32 / sample_rate);
-            eprintln!("Found an unknown broadcast: {:?}", duration);
 
             let dst = format!("captures/sample{}_345M_{}k.cu8", next, sample_rate / 1000.0);
-            File::create(dst)
+            File::create(&dst)
                 .unwrap()
                 .write_all(&write_signal(&broadcast.data))
                 .unwrap();
 
-            next += 1;
+            eprintln!("Saved unknown broadcast: {:?} {}", duration, dst);
+
+            next = (next + 1) % 100;
         }
     }
 }
