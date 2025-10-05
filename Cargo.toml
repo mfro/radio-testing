@@ -1,0 +1,16 @@
+[package]
+name = "radio-test"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+anyhow = "1.0.100"
+bitvec = "1.0.1"
+crc = "3.3.0"
+gensym = "0.1.1"
+ringbuffer = "0.16.0"
+rumqttc = { version = "0.25.0", default-features = false }
+rustfft = "6.4.1"
+rustradio = "0.14.2"
+serde = "1.0.228"
+serde_json = "1.0.145"
